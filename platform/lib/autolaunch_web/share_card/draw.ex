@@ -144,7 +144,7 @@ defmodule AutolaunchWeb.ShareCard.Draw do
     edge = div(size - inner, 2)
 
     svg = """
-    <svg xmlns="http://www.w3.org/2000/svg" width="#{size}" height="#{size}">
+    <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="#{size}" height="#{size}">
       <circle cx="#{size / 2}" cy="#{size / 2}" r="#{size / 2}" fill="#{@platinum}"/>
       <image x="#{edge}" y="#{edge}" width="#{inner}" height="#{inner}" href="data:#{type};base64,#{Base.encode64(bytes)}"/>
     </svg>

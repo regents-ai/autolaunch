@@ -102,7 +102,7 @@ defmodule Autolaunch.PublicIdentity do
       |> Enum.join()
 
     svg =
-      ~s(<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 5 5" shape-rendering="crispEdges"><rect width="5" height="5" fill="#121212"/>#{marks}</svg>)
+      ~s(<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 5 5" shape-rendering="crispEdges"><rect width="5" height="5" fill="#121212"/>#{marks}</svg>)
 
     "data:image/svg+xml;base64," <> Base.encode64(svg)
   end

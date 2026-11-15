@@ -200,7 +200,7 @@ defmodule AutolaunchWeb.ShareVideo.MarketFilm do
     mark_w = Draw.mark_width(:base, @chain_mark_h)
 
     """
-    <svg xmlns="http://www.w3.org/2000/svg" width="#{@width}" height="#{@height}">
+    <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="#{@width}" height="#{@height}">
       <defs>
         <radialGradient id="glow" cx="#{(@logo_x + div(@logo, 2)) / @width}" cy="#{(@logo_y + div(@logo, 2)) / @height}" r="0.55">
           <stop offset="0" stop-color="#{@tangerine}" stop-opacity="0.12"/>
@@ -261,7 +261,7 @@ defmodule AutolaunchWeb.ShareVideo.MarketFilm do
     tip_color = color_at(story, tip)
 
     svg = """
-    <svg xmlns="http://www.w3.org/2000/svg" width="#{@width}" height="#{@chart_h}" viewBox="0 #{@chart_y} #{@width} #{@chart_h}">
+    <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="#{@width}" height="#{@chart_h}" viewBox="0 #{@chart_y} #{@width} #{@chart_h}">
       <defs>
         <linearGradient id="under" x1="0" y1="0" x2="0" y2="1">
           <stop offset="0" stop-color="#{@tangerine}" stop-opacity="0.22"/>

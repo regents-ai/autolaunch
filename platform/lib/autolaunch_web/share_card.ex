@@ -585,7 +585,7 @@ defmodule AutolaunchWeb.ShareCard do
     chain_y = top + @chain_top
 
     """
-    <svg xmlns="http://www.w3.org/2000/svg" width="#{@width}" height="#{@height}">
+    <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="#{@width}" height="#{@height}">
       <defs>
         <radialGradient id="glow" cx="#{(@logo_x + div(@logo, 2)) / @width}" cy="#{(top + @logo_top + div(@logo, 2)) / @height}" r="0.6">
           <stop offset="0" stop-color="#{color}" stop-opacity="0.14"/>

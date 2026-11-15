@@ -359,7 +359,7 @@ defmodule AutolaunchWeb.ShareVideo.Film do
     panel_h = @band_y - @border
 
     """
-    <svg xmlns="http://www.w3.org/2000/svg" width="#{@width}" height="#{@height}">
+    <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="#{@width}" height="#{@height}">
       <defs>
         <radialGradient id="glow" cx="#{(@logo_x + div(@logo, 2)) / @width}" cy="#{(@logo_y + div(@logo, 2)) / @height}" r="0.55">
           <stop offset="0" stop-color="#{color}" stop-opacity="0.12"/>
@@ -415,7 +415,7 @@ defmodule AutolaunchWeb.ShareVideo.Film do
     tag_box = tag_box(tip_x, tip_y, tag, taken)
 
     svg = """
-    <svg xmlns="http://www.w3.org/2000/svg" width="#{@width}" height="#{@chart_h}" viewBox="0 #{@chart_y} #{@width} #{@chart_h}">
+    <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="#{@width}" height="#{@chart_h}" viewBox="0 #{@chart_y} #{@width} #{@chart_h}">
       <defs>
         <linearGradient id="blue" x1="0" y1="0" x2="0" y2="1">
           <stop offset="0" stop-color="#{@blue}" stop-opacity="0.16"/>
@@ -945,7 +945,7 @@ defmodule AutolaunchWeb.ShareVideo.Film do
 
     pill =
       svg!(
-        ~s|<svg xmlns="http://www.w3.org/2000/svg" width="#{width}" height="#{@pill_h}"><rect x="1" y="1" width="#{width - 2}" height="#{@pill_h - 2}" rx="#{div(@pill_h, 2) - 1}" fill="none" stroke="#{@blue}" stroke-width="2"/></svg>|
+        ~s|<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="#{width}" height="#{@pill_h}"><rect x="1" y="1" width="#{width - 2}" height="#{@pill_h - 2}" rx="#{div(@pill_h, 2) - 1}" fill="none" stroke="#{@blue}" stroke-width="2"/></svg>|
       )
 
     [{pill, x, pill_y()}, {badge, x + 18, pill_y() + div(@pill_h - Image.height(badge), 2)}]
