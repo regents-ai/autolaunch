@@ -78,10 +78,11 @@
 .token-trade__ink:not([style]) { visibility: hidden; }
 .token-trade__tabs:has(.token-trade__ink:not([style])) [aria-selected="true"] { background: var(--color-fg); }
 .token-trade__panes { min-width: 0; }
-.token-trade__views { min-width: 0; }
-/* While the widget eases to another view's height, what does not fit yet is clipped. */
-.token-trade__views[data-resizing] { overflow: clip; }
-.token-trade__pane { min-width: 0; }
+/* The views share one place, so the widget keeps the tallest one's height whichever is
+   chosen; the others keep their space unseen. */
+.token-trade__views { display: grid; min-width: 0; }
+.token-trade__pane { grid-area: 1 / 1; min-width: 0; }
+.token-trade__pane[inert] { visibility: hidden; }
 .token-trade .token-swap { max-width: none; }
 /* Refresh balances ends the selector's row, with the swap's settings before it. */
 .token-trade__refresh { position: absolute; top: 2px; right: 0; min-width: 44px; min-height: 44px; padding: .5rem; color: var(--color-fg-muted); }

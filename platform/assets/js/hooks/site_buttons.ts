@@ -245,7 +245,7 @@ export const SiteLight = {
       const source = typeof from === "string" ? document.getElementById(from) : null
       // The Stake button the page has just opened, or the Stake tab while it is not showing.
       const button = stage.querySelector<HTMLElement>("[data-stake-button]")
-      const target = button?.offsetParent ? button : stage.querySelector<HTMLElement>("[role='tab'][data-tab='stake']")
+      const target = button && showing(button) ? button : stage.querySelector<HTMLElement>("[role='tab'][data-tab='stake']")
       const layer = stage.querySelector<HTMLElement>(".stake-light-layer")
       if (!source || !target || !layer || !stage.contains(source) || still(root)) return
       const box = stage.getBoundingClientRect()

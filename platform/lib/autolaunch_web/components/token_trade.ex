@@ -2,8 +2,9 @@ defmodule AutolaunchWeb.Components.TokenTrade do
   @moduledoc """
   The trade widget of a token page, on Base and Robinhood alike: a sliding
   selector of Swap, Stake and, for a wallet that has a stake, Unstake, over
-  one view at a time. Each view takes its own height, and the widget eases
-  between them (`TradeViews`). The page owns the choice (`tab`) and the views;
+  one view at a time. The views share one place, so the widget keeps the
+  tallest one's height whichever is chosen; the others stay in the page,
+  unseen and `inert`. The page owns the choice (`tab`) and the views;
   `tabs/2` and `pick/2` keep both pages choosing the same way. A small button
   at the end of the selector asks the page to read the wallet's figures again
   (`refresh_balances`).
@@ -88,18 +89,12 @@ defmodule AutolaunchWeb.Components.TokenTrade do
         role="tabpanel"
         aria-labelledby={"#{@id}-tab-#{@tab}"}
       >
-        <div
-          id={"#{@id}-views"}
-          class="token-trade__views"
-          phx-hook="TradeViews"
-          phx-mounted={Phoenix.LiveView.JS.ignore_attributes(["style", "data-resizing"])}
-          data-active={@tab}
-        >
+        <div class="token-trade__views">
           <div
             :for={pane <- @pane}
             class="token-trade__pane"
             data-pane={pane.tab}
-            hidden={!showing?(pane.tab, @tab)}
+            inert={!showing?(pane.tab, @tab)}
           >
             {render_slot(pane)}
           </div>

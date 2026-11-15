@@ -43,7 +43,6 @@ import {installShellMenu} from "./shell_menu"
 import {arriveAt, installShellPanels} from "./shell_panels"
 import {installTheme} from "./theme"
 import {SiteButtons, SiteLight} from "./hooks/site_buttons"
-import {TradeViews} from "./hooks/trade_views"
 import {installVisitLog} from "./visit_log"
 
 // First, so an error anywhere below is reported too.
@@ -80,7 +79,6 @@ const hooks = {
   MotionTick,
   SiteButtons,
   SiteLight,
-  TradeViews,
 }
 if (!browserCsrfToken()) throw new Error("Missing CSRF token")
 
