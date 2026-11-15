@@ -20,7 +20,6 @@
 
 .code-card::backdrop {
   background: rgb(4 5 8 / 0.62);
-  backdrop-filter: blur(6px);
 }
 
 /* The guide link and the close button hold the top right corner. On a phone the

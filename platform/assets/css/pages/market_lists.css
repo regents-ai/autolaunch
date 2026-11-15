@@ -62,7 +62,7 @@
 .market-list__more { display: flex; justify-content: center; }
 /* A live auction's time bar, filling from its opening to its end in its chain's colour, over the time left. */
 .auction-figures__time { display: block; width: 112px; height: 4px; margin: 0 0 4px auto; overflow: hidden; border-radius: var(--radius); background: color-mix(in srgb, var(--color-fg) 10%, transparent); }
-.auction-figures__time span { display: block; height: 100%; border-radius: inherit; background: var(--time-color); }
+.auction-figures__time span { display: block; height: 100%; background: var(--time-color); }
 .auction-figures__time--base { --time-color: #2970ff; }
 .auction-figures__time--robinhood { --time-color: #00e606; }
 /* A finished auction's outcome on the same bar: full and ticked once graduated. One that missed its minimum shows only its words, the bar's space kept so the row keeps its height. */

@@ -92,7 +92,7 @@
 .auction-next-ladder__price small { color: var(--color-link, var(--color-fg)); font-size: .6875rem; }
 .auction-next-ladder__bidding { display: grid; grid-template-columns: minmax(2rem, 1fr) auto; align-items: center; gap: 8px; min-width: 0; }
 .auction-next-ladder__bar { display: block; height: 8px; border-radius: var(--radius); background: var(--hairline); overflow: hidden; }
-.auction-next-ladder__bar span { display: block; height: 100%; border-radius: inherit; background: var(--brand-accent); }
+.auction-next-ladder__bar span { display: block; height: 100%; background: var(--brand-accent); }
 .auction-next-ladder__needed { text-align: right; overflow-wrap: anywhere; }
 .auction-next-ladder__needed-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .auction-next-ladder__row[data-kind="draft"] { padding: 4px 0; border-block: 1px dashed var(--color-link, var(--color-fg)); }

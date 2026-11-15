@@ -28,7 +28,7 @@
 .create-next__fees li { display: grid; grid-template-columns: minmax(0, 7rem) minmax(0, 1fr) auto; gap: 4px 10px; align-items: center; font-size: .8125rem; }
 .create-next__fees li > .create-next__part-note { grid-column: 1 / -1; }
 .create-next__fee-track { height: 6px; overflow: hidden; border-radius: var(--radius); background: var(--hairline); }
-.create-next__fee-track > span { display: block; height: 100%; border-radius: inherit; background: var(--brand-accent); }
+.create-next__fee-track > span { display: block; height: 100%; background: var(--brand-accent); }
 .create-next__fees strong { font-variant-numeric: tabular-nums; }
 
 .create-next__facts { display: grid; margin: 0; }
