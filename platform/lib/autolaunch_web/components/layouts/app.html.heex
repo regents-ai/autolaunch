@@ -70,7 +70,7 @@
   <%!-- Every Pair New Agent opens this one window over the page
        (assets/js/shell_panels.ts). A page drawn without LiveView holds its box in
        a LiveView of its own. --%>
-  <dialog
+  <Regent.Structure.dialog
     :if={menu_account(assigns)}
     id="shell-pairing"
     class="shell-pairing-dialog"
@@ -99,7 +99,7 @@
         Phoenix.Component.live_render(@conn, AutolaunchWeb.PairWindowLive,
           session: AutolaunchWeb.Live.Session.render_context(@conn)
         )}
-  </dialog>
+  </Regent.Structure.dialog>
 </Regent.Structure.frame>
 
 {Phoenix.Component.live_render(assigns[:socket] || assigns[:conn], AutolaunchWeb.MarketTickerLive,

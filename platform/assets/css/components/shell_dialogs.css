@@ -1,22 +1,9 @@
 @layer regents-product {
-/* The shell's window, Pair New Agent. */
+/* The shell's window, Pair New Agent, in the shared window frame
+   (`Regent.Structure.dialog`), which draws its edge, corners and shade. */
 
 .shell-pairing-dialog {
-  --shell-dialog-pad-top: 1.5rem;
-  --shell-dialog-pad-side: 1.5rem;
-  box-sizing: border-box;
-  width: min(30rem, calc(100% - 2rem));
-  max-height: calc(100dvh - 4rem);
-  padding: var(--shell-dialog-pad-top) var(--shell-dialog-pad-side) 1rem;
-  border: 1px solid var(--hairline-strong);
-  border-radius: 1.25rem;
-  background: var(--color-surface);
-  color: var(--color-fg);
-  overflow-y: auto;
-}
-
-.shell-pairing-dialog::backdrop {
-  background: color-mix(in oklch, var(--palette-charcoal) 30%, transparent);
+  --rg-dialog-size: 30rem;
 }
 
 .shell-pairing-dialog h2 {
@@ -25,37 +12,30 @@
   font-family: var(--font-family-ui);
   font-size: var(--type-headline-size);
 }
-
-@media (max-width: 47.99rem) {
-  .shell-pairing-dialog {
-    width: calc(100% - 1rem);
-    --shell-dialog-pad-top: 1rem;
-    --shell-dialog-pad-side: 0.75rem;
-    max-height: calc(100dvh - 1rem);
-    padding-block-end: 0.75rem;
-  }
-}
 }
 
 /* The windows' close button, square in the window's top right corner, and
    kept there while the window scrolls. Its margins give back the room it
    takes, so what is under it keeps its place. It sits here, outside the
-   product layer, so it wins over the shared button's padding. */
+   product layer, so it wins over the shared button's padding. The pad is the
+   shared window frame's own, so the button meets its corner exactly. */
+.shell-pairing-dialog {
+  --shell-dialog-pad: clamp(var(--space-2), 4vw, var(--space-4));
+}
+
 .shell-dialog-close {
   position: sticky;
-  inset-block-start: calc(-1 * var(--shell-dialog-pad-top));
+  inset-block-start: calc(-1 * var(--shell-dialog-pad));
   z-index: var(--rg-layer-card);
   display: grid;
   place-items: center;
   width: 2.75rem;
   height: 2.75rem;
   min-height: 0;
-  margin-block: calc(-1 * var(--shell-dialog-pad-top))
-    calc(var(--shell-dialog-pad-top) - 2.75rem);
-  margin-inline: auto calc(-1 * var(--shell-dialog-pad-side));
+  margin-block: calc(-1 * var(--shell-dialog-pad)) calc(var(--shell-dialog-pad) - 2.75rem);
+  margin-inline: auto calc(-1 * var(--shell-dialog-pad));
   padding: 0;
   border: 0;
-  border-radius: 0 calc(1.25rem - 1px) 0 0.75rem;
 }
 
 .shell-dialog-close svg {
