@@ -27,8 +27,10 @@
 
 .market-identity__meta { display: flex; flex-wrap: wrap; gap: 12px; color: var(--color-fg-muted); font-size: .8125rem; }
 /* The coin overview of a coin whose image has a known colour: a card whose background the ImageGradient hook paints from that colour into the theme's. */
-.market-identity--tinted { position: relative; isolation: isolate; overflow: hidden; }
-.market-identity__gradient { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; pointer-events: none; }
+.market-identity--tinted {
+  position: relative; isolation: isolate; overflow: hidden;
+  & > .market-identity__gradient { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; pointer-events: none; }
+}
 .market-identity--tinted .market-graduated { padding: 1px 9px; border: 1px solid var(--image-color); border-radius: var(--radius); background: color-mix(in srgb, var(--image-color) 22%, var(--color-surface)); color: var(--color-fg); }
 .market-identity__price { display: grid; gap: 4px; font-size: 1.125rem; font-variant-numeric: tabular-nums; }
 .market-identity__price > span:first-child { color: var(--color-fg-muted); font-size: .75rem; }

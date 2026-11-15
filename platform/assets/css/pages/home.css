@@ -43,7 +43,7 @@
    Tokens: one segmented control each, its dark block gliding to the choice
    (`MotionTabs`). Until the script places the block, the choice carries it. */
 #home-explore .home-switch { position: relative; display: inline-flex; margin-right: auto; padding: 3px; border: 1px solid var(--hairline-strong); background: var(--color-surface); }
-#home-explore .home-switch a { position: relative; z-index: 1; display: inline-flex; align-items: center; justify-content: center; min-width: 5.5rem; min-height: 2.75rem; padding: 0 var(--space-2); color: var(--color-fg-muted); font-size: .9375rem; text-decoration: none; white-space: nowrap; transition: color var(--duration-fast) var(--ease-out); }
+#home-explore .home-switch a { position: relative; display: inline-flex; align-items: center; justify-content: center; min-width: 5.5rem; min-height: 2.75rem; padding: 0 var(--space-2); color: var(--color-fg-muted); font-size: .9375rem; text-decoration: none; white-space: nowrap; transition: color var(--duration-fast) var(--ease-out); }
 #home-explore .home-switch a[aria-current] { color: var(--color-bg); }
 #home-explore .home-switch a:focus-visible { outline: 2px solid var(--color-focus); outline-offset: -2px; }
 #home-explore .home-switch__ink { position: absolute; top: 3px; bottom: 3px; left: 0; width: 100px; background: var(--color-fg); transform-origin: 0 50%; pointer-events: none; }
