@@ -183,12 +183,27 @@
   .create-page__launch > .create-page__launch-button {
     position: sticky;
     bottom: var(--space-2);
-    z-index: 5;
-    box-shadow: 0 0 0 var(--space-2) var(--color-surface);
+    z-index: var(--rg-layer-card);
   }
 
   body:has(.market-ticker) :is(.bid-actions > :is(.token-swap__wallet-step, .bid-opens), .create-page__launch > .create-page__launch-button) {
     bottom: calc(var(--market-ticker-height) + var(--space-2));
+  }
+}
+
+/* The band is the button's outline, so it takes no room and leaves the button's
+   own edge alone. Under keyboard focus the shared button gives up its outline for
+   its focus ring, so the band is drawn under the ring instead, as a border image.
+   Forced colours draw no band. */
+@media (max-width: 47.99rem) and (forced-colors: none) {
+  .bid-actions > :is(.token-swap__wallet-step, .bid-opens),
+  .create-page__launch > .create-page__launch-button {
+    outline: var(--space-2) solid var(--color-surface);
+  }
+
+  .bid-actions > .token-swap__wallet-step:focus-visible,
+  .create-page__launch > .create-page__launch-button:focus-visible {
+    border-image: linear-gradient(in oklch, var(--color-surface) 0 0) 1 / var(--space-2) / var(--space-2);
   }
 }
 
