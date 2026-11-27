@@ -1,0 +1,49 @@
+{
+  "version": "1.0",
+  "chainId": "4663",
+  "createdAt": 1795743023915,
+  "meta": {
+    "name": "Autolaunch: admit GLD, COIN, CRWV, ORCL, NBIS on Robinhood V2",
+    "description": "admitStock(stock, route) on RobinhoodStocksLaunchpadV2 0xc0e910234d2a057Eb5E78B69C5149567617c0563 for GLD (UniswapV3StockRouteV1 0x3a53A08F75D48146d67B55970144Ce723F8c9EEc), COIN (UniswapV4StockRouteV1 0x291806CeE99eeB97f04202BFc3891e71b57fE0eB), CRWV (UniswapV4StockRouteV1 0x59212a5974e2411D2060BEa2c7141763E7E979B0), ORCL (UniswapV4StockRouteV1 0xD01303C1D55A49C25c424Ac8fd6039f1c63E3a05), and NBIS (UniswapV4StockRouteV1 0x810B5D80248ccF976DE916EAd952D8E594116891). Sign only after all five route deployments (deployer nonces 62-66) have landed on Robinhood Chain.",
+    "txBuilderVersion": "1.16.5",
+    "createdFromSafeAddress": "0x9fa152B0EAdbFe9A7c5C0a8e1D11784f22669a3e",
+    "createdFromOwnerAddress": ""
+  },
+  "transactions": [
+    {
+      "to": "0xc0e910234d2a057Eb5E78B69C5149567617c0563",
+      "value": "0",
+      "data": "0xf6f19fe1000000000000000000000000c9a981fee1f9dec688bb123ccdecc63d0debfc4e0000000000000000000000003a53a08f75d48146d67b55970144ce723f8c9eec",
+      "contractMethod": null,
+      "contractInputsValues": null
+    },
+    {
+      "to": "0xc0e910234d2a057Eb5E78B69C5149567617c0563",
+      "value": "0",
+      "data": "0xf6f19fe10000000000000000000000006330d8c3178a418788df01a47479c0ce7ccf450b000000000000000000000000291806cee99eeb97f04202bfc3891e71b57fe0eb",
+      "contractMethod": null,
+      "contractInputsValues": null
+    },
+    {
+      "to": "0xc0e910234d2a057Eb5E78B69C5149567617c0563",
+      "value": "0",
+      "data": "0xf6f19fe10000000000000000000000005f10a1c971b69e47e059e1dc91901b59b3fb49c300000000000000000000000059212a5974e2411d2060bea2c7141763e7e979b0",
+      "contractMethod": null,
+      "contractInputsValues": null
+    },
+    {
+      "to": "0xc0e910234d2a057Eb5E78B69C5149567617c0563",
+      "value": "0",
+      "data": "0xf6f19fe1000000000000000000000000b0992820e760d836549ba69bc7598b4af75dee03000000000000000000000000d01303c1d55a49c25c424ac8fd6039f1c63e3a05",
+      "contractMethod": null,
+      "contractInputsValues": null
+    },
+    {
+      "to": "0xc0e910234d2a057Eb5E78B69C5149567617c0563",
+      "value": "0",
+      "data": "0xf6f19fe10000000000000000000000009d9c6684f596f66a64c030b93a886d51fd4d7931000000000000000000000000810b5d80248ccf976de916ead952d8e594116891",
+      "contractMethod": null,
+      "contractInputsValues": null
+    }
+  ]
+}
