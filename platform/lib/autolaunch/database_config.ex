@@ -3,7 +3,10 @@ defmodule Autolaunch.DatabaseConfig do
 
   @deployment_role_variable "AUTOLAUNCH_DEPLOYMENT_ROLE"
   @deployment_role_error ~s(AUTOLAUNCH_DEPLOYMENT_ROLE must be set to "production" or "staging")
-  @production_host "direct.dzx6qo6xqzvojpv5.flympg.net"
+  @production_hosts [
+    "direct.kzpwm0j91dgr4nv3.flympg.net",
+    "direct.dzx6qo6xqzvojpv5.flympg.net"
+  ]
 
   def runtime_config!(environment, getenv \\ &System.get_env/1)
 
@@ -83,7 +86,7 @@ defmodule Autolaunch.DatabaseConfig do
     if getenv.(@deployment_role_variable) == "production" do
       parsed = Ecto.Repo.Supervisor.parse_url(options[:url])
 
-      unless String.downcase(parsed[:hostname]) == @production_host and
+      unless String.downcase(parsed[:hostname]) in @production_hosts and
                parsed[:database] == "regents_prod" and
                parsed[:username] == "autolaunch-runtime" do
         raise "Autolaunch production must use regents_prod on its approved cluster with the runtime login"
