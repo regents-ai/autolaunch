@@ -1,0 +1,19 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.regents-ai/autolaunch",
+  "title": "Regents Autolaunch",
+  "description": "Tokenized stocks, spreads, covered calls, Earn and CCA auctions on Base and Robinhood Chain.",
+  "version": "8.1.0",
+  "websiteUrl": "https://regents.sh/autolaunch",
+  "repository": {
+    "url": "https://github.com/regents-ai/autolaunch",
+    "source": "github",
+    "id": "1348265986"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://regents.sh/mcp/autolaunch"
+    }
+  ]
+}
