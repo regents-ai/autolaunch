@@ -34,7 +34,7 @@ Trade and Earn steps carry Regents' ERC-8021 Builder Code appended to the callda
 ## Connect a coding agent
 
 Autolaunch has its own scoped Streamable HTTP MCP server at `https://regents.sh/mcp/autolaunch`
-with 49 tools for auctions, tokens, stocks, quotes, spreads, strategy plans, covered calls,
+with tools for auctions, tokens, stocks, quotes, spreads, strategy plans, covered calls,
 after-hours exposure, Earn and unsigned transaction preparation. Its
 [server card](https://regents.sh/mcp/autolaunch/server-card) lists every tool.
 
