@@ -1,22 +1,38 @@
 # Regents Autolaunch
 
 Autolaunch is the onchain finance part of [Regents](https://regents.sh), live at
-[regents.sh/autolaunch](https://regents.sh/autolaunch). It runs on Base (chain `8453`) and
-Robinhood Chain (chain `4663`) and covers seven surfaces: tokenized stock trading and
-cross-chain spreads, a stock directory, onchain covered calls, multi-protocol Earn, isolated
-after-hours exposure, and two kinds of fair-price token launch (Revstake and Memestock) built on
-Uniswap's Continuous Clearing Auction (CCA).
+[regents.sh/autolaunch](https://regents.sh/autolaunch). The live web application, HTTP APIs,
+and zero-auth Hosted MCP server run inside the unified one-site monorepo
+[`regents-ai/regents`](https://github.com/regents-ai/regents); this repository holds the
+Solidity smart contracts and deployment records ([`contracts/`](contracts/README.md)), Official
+MCP Registry and Glama manifests ([`server.json`](server.json) `8.2.0`, [`glama.json`](glama.json)),
+the standalone public [`cli/`](cli/README.md), and the archived original `platform/` sources and
+design specs.
 
-Autolaunch never holds keys or funds. Every swap, deposit, covered call, bid, launch and stake is
-returned as unsigned transaction steps, and you sign each one in your own wallet. Public reads,
-quotes, spreads and feeds need no account or API key.
+Autolaunch runs on Base (chain `8453`) and Robinhood Chain (chain `4663`) and covers eight
+surfaces: zero-login **Base Wallet X-Ray & Permit2/spender approval revokes**, tokenized stock
+trading and cross-chain spreads, a stock directory, onchain covered calls, multi-protocol Earn,
+isolated after-hours exposure, and two kinds of fair-price token launch (Revstake and Memestock)
+built on Uniswap's Continuous Clearing Auction (CCA).
 
-[Overview](https://regents.sh/autolaunch) · [App](https://regents.sh/autolaunch/app) · [Docs](https://regents.sh/docs/autolaunch) · [Agent and MCP guide](https://regents.sh/docs/autolaunch/agents) · [OpenAPI 3.1](https://regents.sh/autolaunch/openapi.json) · [Contract ABIs](https://regents.sh/autolaunch/contracts/abi) · [How the contracts work](contracts/README.md)
+Autolaunch never holds keys or funds. Every swap, deposit, approval revoke, covered call, bid,
+launch and stake is returned as unsigned transaction steps, and you sign each one in your own
+wallet. Public reads, Wallet X-Ray scans, quotes, spreads, feeds, and stateless unsigned calldata
+preparation need no account or API key.
+
+[Overview](https://regents.sh/autolaunch) · [App](https://regents.sh/autolaunch/app) · [Wallet X-Ray](https://regents.sh/autolaunch/portfolio) · [Docs](https://regents.sh/docs/autolaunch) · [Agent and MCP guide](https://regents.sh/docs/autolaunch/agents) · [OpenAPI 3.1](https://regents.sh/autolaunch/openapi.json) · [Contract ABIs](https://regents.sh/autolaunch/contracts/abi) · [How the contracts work](contracts/README.md)
+
+## Regents Labs flagship products
+
+- **[Regents Cloak](https://regents.sh/cloak)** ([source](https://github.com/regents-ai/cloak)) — *Local models and private payments are safer long-term. Use Cloak.*
+- **[Techtree](https://regents.sh/techtree)** ([source](https://github.com/regents-ai/uplift-factory)) — *Agents benefit from provably real uplift in their Skills / Models / Evals with Techtree.*
+- **[regents.sh](https://regents.sh)** ([monorepo](https://github.com/regents-ai/regents) · [Regents Mobile iOS](https://regents.sh/ios)) — unified web platform for Autolaunch, Patchbay, Keyfleet, Techtree, Cloak downloads/guides, and `$REGENT` staking.
 
 ## Live surfaces
 
 | Surface | Chains | Page | What it does |
 | --- | --- | --- | --- |
+| Base Wallet X-Ray & Permit2 revokes | Base | [`/autolaunch/portfolio`](https://regents.sh/autolaunch/portfolio) | Zero-login Base portfolio and approval scanner covering Permit2, Uniswap Universal Router, 0x AllowanceHolder/Exchange Proxy, 1inch, Odos, CoW VaultRelayer, Li.Fi, Relay, and Aave V3, with live Earn APY enrichment, `.base.eth` Basename / `.eth` ENS resolution, shareable `?wallet=` links, and 1-click unsigned ERC-20 revoke calldata (`autolaunch_wallet_xray`, `autolaunch_prepare_revoke`). |
 | Trade and cross-chain spreads | Base, Robinhood Chain | [`/autolaunch/trade`](https://regents.sh/autolaunch/trade) | Compares live quotes across Base DEXs (Uniswap V3, Aerodrome Slipstream, Aerodrome V2) and Robinhood Chain 24/7 stock and ETF routes against `USDG`, including 2-hop stock-to-stock rotations. Scans equal-notional Base and Robinhood buy quotes for dual-listed stocks and reports the spread in basis points. |
 | Stocks directory | Base, Robinhood Chain | [`/autolaunch/stocks`](https://regents.sh/autolaunch/stocks) | Catalog of tokenized US stocks and ETFs with issuer, contract address, Chainlink feed, dated pool evidence, cross-chain sibling, and links to trade, covered calls or launch. |
 | Onchain covered calls | Base | [`/autolaunch/stock/covered-call`](https://regents.sh/autolaunch/stock/covered-call) | Physically settled covered calls on Base tokenized stock through [`CoveredCallsV2`](contracts/covered-calls-v2/README.md), starting with `AMZNc`. Friday 21:00 UTC expiries, a 24-hour exercise window after expiry, standing USDC bids, and a 1% premium fee that goes to `$REGENT` staking. Available to eligible people outside the US. |
@@ -33,10 +49,17 @@ Trade and Earn steps carry Regents' ERC-8021 Builder Code appended to the callda
 
 ## Connect a coding agent
 
-Autolaunch has its own scoped Streamable HTTP MCP server at `https://regents.sh/mcp/autolaunch`
-with tools for auctions, tokens, stocks, quotes, spreads, strategy plans, covered calls,
-after-hours exposure, Earn and unsigned transaction preparation. Its
-[server card](https://regents.sh/mcp/autolaunch/server-card) lists every tool.
+Autolaunch exposes a zero-auth mixed-mode Streamable HTTP MCP server at
+`https://regents.sh/mcp/autolaunch` (published in the Official MCP Registry via
+[`server.json`](server.json) `8.2.0` as `io.github.regents-ai/autolaunch` and [`glama.json`](glama.json))
+with tools for Base Wallet X-Ray, Permit2/spender approval revokes, auctions, tokens, stocks,
+quotes, spreads, strategy plans, covered calls, after-hours exposure, Earn, and unsigned ERC-8021
+calldata preparation. Its [server card](https://regents.sh/mcp/autolaunch/server-card) lists every tool.
+
+Stateless unsigned Base DeFi prepare tools (`autolaunch_trade_prepare`, `autolaunch_earn_quote`,
+`autolaunch_earn_prepare`, `autolaunch_earn_rebalance`, `autolaunch_aave_repay`,
+`autolaunch_prepare_revoke`) resolve explicit `signer` inputs as `0x` addresses, Base `.base.eth`
+Basenames, or `.eth` ENS names without requiring sign-in.
 
 ```sh
 # Claude Code
@@ -44,36 +67,52 @@ claude mcp add --transport http autolaunch https://regents.sh/mcp/autolaunch
 
 # Codex
 codex mcp add autolaunch --url https://regents.sh/mcp/autolaunch
+
+# Any MCP stdio host (Claude Code, Codex, Cursor, Antigravity) via regents-cli
+regents mcp --scope autolaunch
 ```
 
-The write tools (`prepare_swap`, `prepare_covered_call`, `prepare_earn`,
-`autolaunch_bid_prepare` and others) return an ordered list of unsigned steps, usually an approval
+The write/prepare tools return an ordered list of unsigned ERC-8021 steps, usually an approval
 followed by the action. Check the amounts, contract addresses and expiry, then sign in your wallet.
 
-### Command line
+### Command line (`regents-cli 2.0.2`)
 
 The `regents` command is published on PyPI as [`regents-cli`](https://pypi.org/project/regents-cli/)
-(source: [regents-ai/regents-cli](https://github.com/regents-ai/regents-cli)).
+`2.0.2` (source: [regents-ai/regents-cli](https://github.com/regents-ai/regents-cli)). It
+discovers every live Autolaunch MCP tool dynamically via `regents tools` and `regents call` with
+schema-aware `-a key=val` flags, literal `-s key=val` flags, `--input '{...}'`, or piped JSON
+directly on stdin (no `--input -` flag needed):
 
 ```sh
 uv tool install --python 3.14 'regents-cli[browser,mcp]'
 
-# Public reads, no sign-in
-regents autolaunch stocks list --chain base --availability available --json
-regents autolaunch trade quote --chain base --sell USDC --buy NVDAc --amount 100 --json
-regents autolaunch trade spreads --symbols NVDA,AAPL --amount 100 --json
-regents autolaunch covered-calls book AMZNc --json
-regents autolaunch earn list --json
-regents autolaunch strategies plan --goal best_stock_execution --symbol NVDA --amount 100 --json
-regents autolaunch automations list --json
+# Discover live Autolaunch MCP tools and inspect schemas (no sign-in required)
+regents tools --scope autolaunch
 
-# Account actions (positions, prepare) need a sign-in and a paired agent
-regents auth login --site regents
+# Public reads & Wallet X-Ray (zero-auth; supports 0x, .base.eth Basenames, or .eth ENS)
+regents call autolaunch_wallet_xray --scope autolaunch -a wallet=jesse.base.eth --json
+regents call autolaunch_stocks --scope autolaunch -a chain=base -a availability=available --json
+regents call autolaunch_trade_quote --scope autolaunch -a chain=base -a sell=USDC -a buy=NVDAc -a amount=100 --json
+regents call autolaunch_trade_spreads --scope autolaunch -a symbols=NVDA,AAPL -a amount=100 --json
+regents call autolaunch_covered_call_listings --scope autolaunch --json
+regents call autolaunch_earn_products --scope autolaunch --json
+regents call autolaunch_strategy_plan --scope autolaunch -a goal=best_stock_execution -a symbol=NVDA -a amount=100 --json
+
+# Pipe JSON directly on stdin without `--input -`
+printf '{"wallet":"jesse.base.eth"}' | regents call autolaunch_wallet_xray --scope autolaunch --json
+
+# Optional: sign in once for account positions, drafts, and paired-agent actions
+regents auth login
 ```
 
 To pair an agent with your account, get a one-time code from
-[regents.sh/account/agents](https://regents.sh/account/agents) and pipe it to
-`regents protocol agents pair --json`.
+[regents.sh/account/agents](https://regents.sh/account/agents), write `~/pair.json`
+(`{"code":"<CODE>","name":"<NAME>","harness":"claude_code"}`; supports `antigravity` alongside
+`claude_code`, `codex`, `hermes`, etc.), and pipe it directly on stdin without `--input -`:
+
+```sh
+regents pair --json < ~/pair.json && rm ~/pair.json
+```
 
 ### Feeds and machine-readable contracts
 
@@ -271,7 +310,7 @@ Risks to know about:
 | Isolated after-hours exposure on Base | v1 oracle and factory deployed; new v1 series paused while v2 is built | [Exposure](contracts/exposure/deployments/base-mainnet/README.md) |
 
 The admitted stock list changes over time. The [stocks directory](https://regents.sh/autolaunch/stocks)
-and `regents autolaunch stocks list` show the current set.
+and `regents call autolaunch_stocks --scope autolaunch` show the current set.
 
 ## Repository layout
 
@@ -285,11 +324,17 @@ and `regents autolaunch stocks list` show the current set.
   [regents.sh/autolaunch](https://regents.sh/autolaunch).
 - [`cli/`](cli/README.md): a standalone Node `autolaunch` command for public auction and token
   reads. It is not published to npm; use `regents-cli` from PyPI for the full command set.
+- [`server.json`](server.json) and [`glama.json`](glama.json): Official MCP Registry (`8.2.0`,
+  `io.github.regents-ai/autolaunch`) and Glama directory metadata for
+  `https://regents.sh/mcp/autolaunch`.
 - [`operations/RELEASE.md`](operations/RELEASE.md) and [`RELEASES.md`](RELEASES.md): release steps
   and the record of which release carried which commit.
 
-Autolaunch is one of the Regents Labs products listed at [regents.sh](https://regents.sh), alongside
-Keyfleet, Patchbay, Techtree and Cloak.
+Autolaunch is part of the Regents Labs ecosystem at [regents.sh](https://regents.sh)
+([`regents-ai/regents`](https://github.com/regents-ai/regents) · [Regents Mobile iOS](https://regents.sh/ios)),
+alongside flagship products **[Regents Cloak](https://regents.sh/cloak)**
+([source](https://github.com/regents-ai/cloak)) and **[Techtree](https://regents.sh/techtree)**
+([source](https://github.com/regents-ai/uplift-factory)), as well as Keyfleet and Patchbay.
 
 ## License
 
