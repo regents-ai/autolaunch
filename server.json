@@ -1,9 +1,9 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.regents-ai/autolaunch",
-  "title": "Regents Autolaunch",
-  "description": "Tokenized stocks, spreads, covered calls, Earn and CCA auctions on Base and Robinhood Chain.",
-  "version": "8.1.0",
+  "title": "Regents Autolaunch (Base DeFi & AiFi)",
+  "description": "Zero-auth Base DeFi reads, Wallet X-Ray, Permit2, unsigned ERC-8021 calldata, stocks & CCA.",
+  "version": "8.2.0",
   "websiteUrl": "https://regents.sh/autolaunch",
   "repository": {
     "url": "https://github.com/regents-ai/autolaunch",
