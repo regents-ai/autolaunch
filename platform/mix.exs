@@ -100,6 +100,7 @@ defmodule Autolaunch.MixProject do
       # by sibling paths; these pins replace them.
       {:regent_oauth,
        git: @elixir_utils, ref: @elixir_utils_ref, sparse: "oauth", override: true},
+      {:boruta, "== 2.3.9", override: true},
       # The Claude connector's identity tools at /mcp (Autolaunch.Agents.Connection).
       {:regent_mcp_agents, git: @elixir_utils, ref: @elixir_utils_ref, sparse: "mcp_agents"},
       {:regent_agents,
@@ -128,7 +129,7 @@ defmodule Autolaunch.MixProject do
       {:ex_keccak, "~> 0.7.8"},
       # Signs the transaction that finishes an ended auction.
       {:ex_secp256k1, "~> 0.8.0"},
-      {:decimal, "== 3.2.0"},
+      {:decimal, "== 3.2.1"},
       # IANA zones for the Stocks auction start; compiled in, nothing fetched at runtime.
       {:tz, "~> 0.28"},
       {:req, "== 0.7.5"},
@@ -136,7 +137,7 @@ defmodule Autolaunch.MixProject do
       {:castore, "~> 1.0"},
       # Keeps the public auction list for a few seconds, so repeat callers share one read.
       {:cachex, "~> 4.1"},
-      {:yaml_elixir, "== 2.12.2"},
+      {:yaml_elixir, "== 2.13.1"},
       {:vix, "== 0.42.0"},
       {:bandit, "~> 1.14"},
       {:credo, "~> 1.7", only: :dev, runtime: false},
